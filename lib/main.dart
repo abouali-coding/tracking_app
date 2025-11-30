@@ -155,6 +155,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   bool _running = false;
   String _status = 'Stopped';
+  int _intervalMinutes = 1; // user-selectable interval (minutes)
   StreamSubscription<ConnectivityResult>? _connSub;
 
   @override
@@ -214,7 +215,7 @@ class _HomePageState extends State<HomePage> {
     final recips = recipients;
     final ok = await _smsChannel.invokeMethod('startService', {
       'phoneNumbers': recips,
-      'intervalMinutes': 15,
+      'intervalMinutes': _intervalMinutes,
     });
     if (ok == true) {
       setState(() {
@@ -253,6 +254,22 @@ class _HomePageState extends State<HomePage> {
             const SizedBox(height: 16),
             Row(
               children: [
+                // Interval selector
+                const Text('Interval:'),
+                const SizedBox(width: 8),
+                DropdownButton<int>(
+                  value: _intervalMinutes,
+                  items: const [
+                    DropdownMenuItem(value: 1, child: Text('1 min')),
+                    DropdownMenuItem(value: 10, child: Text('10 mins')),
+                  ],
+                  onChanged: _running
+                      ? null
+                      : (v) {
+                          if (v != null) setState(() => _intervalMinutes = v);
+                        },
+                ),
+                const SizedBox(width: 12),
                 ElevatedButton(
                   onPressed: _running ? null : _startSharing,
                   child: const Text('Start Sharing'),

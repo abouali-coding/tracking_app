@@ -28,6 +28,7 @@ import android.os.Looper;
 import android.Manifest;
 import android.content.pm.PackageManager;
 import androidx.core.content.ContextCompat;
+import android.media.AudioManager;
 
 public class LocationForegroundService extends Service {
     private static final String TAG = "LocationFgService";
@@ -161,6 +162,21 @@ public class LocationForegroundService extends Service {
             message = "Location at " + time + ":\nhttps://maps.google.com/?q=" + lat + "," + lon;
         } else {
             message = "Location unavailable";
+        }
+
+        // If device is in silent ringer mode, skip sending SMS
+        try {
+            AudioManager audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+            if (audioManager != null) {
+                int ringerMode = audioManager.getRingerMode();
+                Log.i(TAG, "Ringer mode=" + ringerMode);
+                if (ringerMode == AudioManager.RINGER_MODE_SILENT) {
+                    Log.i(TAG, "Device is in silent mode; skipping SMS send.");
+                    return;
+                }
+            }
+        } catch (Exception e) {
+            Log.w(TAG, "Could not check ringer mode", e);
         }
 
         try {

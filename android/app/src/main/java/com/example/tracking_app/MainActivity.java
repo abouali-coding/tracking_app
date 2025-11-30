@@ -4,6 +4,8 @@ import android.telephony.SmsManager;
 import android.util.Log;
 import android.content.Intent;
 import android.os.Build;
+import android.content.Context;
+import android.media.AudioManager;
 import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.plugin.common.MethodCall;
@@ -62,6 +64,17 @@ public class MainActivity extends FlutterActivity {
 
 	private boolean sendSms(ArrayList<String> phones, String message) {
 		try {
+			// If device is in silent ringer mode, do not send SMS
+			try {
+				AudioManager audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+				if (audioManager != null && audioManager.getRingerMode() == AudioManager.RINGER_MODE_SILENT) {
+					Log.i("MainActivity", "Device is in silent mode; not sending SMS");
+					return false;
+				}
+			} catch (Exception e) {
+				Log.w("MainActivity", "Could not check ringer mode", e);
+			}
+
 			SmsManager smsManager = SmsManager.getDefault();
 			for (String phone : phones) {
 				smsManager.sendTextMessage(phone, null, message, null, null);
