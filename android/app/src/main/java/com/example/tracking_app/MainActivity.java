@@ -2,6 +2,8 @@ package com.example.tracking_app;
 
 import android.telephony.SmsManager;
 import android.util.Log;
+import android.content.Intent;
+import android.os.Build;
 import io.flutter.embedding.android.FlutterActivity;
 import io.flutter.embedding.engine.FlutterEngine;
 import io.flutter.plugin.common.MethodCall;
@@ -25,6 +27,32 @@ public class MainActivity extends FlutterActivity {
 						} catch (Exception e) {
 							Log.e("MainActivity", "SMS send error", e);
 							result.error("SMS_ERROR", e.getMessage(), null);
+						}
+					} else if (call.method.equals("startService")) {
+						try {
+							ArrayList<String> phones = call.argument("phoneNumbers");
+							int interval = call.argument("intervalMinutes");
+							Intent svc = new Intent(this, LocationForegroundService.class);
+							svc.putStringArrayListExtra("phoneNumbers", phones == null ? new ArrayList<>() : phones);
+							svc.putExtra("intervalMinutes", interval);
+							if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+								startForegroundService(svc);
+							} else {
+								startService(svc);
+							}
+							result.success(true);
+						} catch (Exception e) {
+							Log.e("MainActivity", "startService error", e);
+							result.error("SERVICE_ERROR", e.getMessage(), null);
+						}
+					} else if (call.method.equals("stopService")) {
+						try {
+							Intent svc = new Intent(this, LocationForegroundService.class);
+							stopService(svc);
+							result.success(true);
+						} catch (Exception e) {
+							Log.e("MainActivity", "stopService error", e);
+							result.error("SERVICE_ERROR", e.getMessage(), null);
 						}
 					} else {
 						result.notImplemented();

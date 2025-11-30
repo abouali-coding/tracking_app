@@ -16,7 +16,9 @@ const MethodChannel _smsChannel = MethodChannel('com.example.tracking_app/sms');
 
 // Configure recipient phone numbers here (parent/guardian numbers).
 const List<String> recipients = [
-  '+967774456802', // replace with real guardian numbers
+  // '+967774456802', // replace with real guardian numbers
+  '+967775071221',
+  '+967783772110',
 ];
 
 void main() {
@@ -208,24 +210,26 @@ class _HomePageState extends State<HomePage> {
       return;
     }
 
-    // Register periodic task (minimum 15 minutes on Android)
-    await Workmanager().registerPeriodicTask(
-      "location_task",
-      locationBackgroundTask,
-      frequency: const Duration(minutes: 15),
-      initialDelay: const Duration(seconds: 10),
-      existingWorkPolicy: ExistingWorkPolicy.replace,
-    );
-
-    setState(() {
-      _running = true;
-      _status = 'Running (periodic every 15 minutes)';
+    // Start native foreground service to reliably send SMS in background
+    final recips = recipients;
+    final ok = await _smsChannel.invokeMethod('startService', {
+      'phoneNumbers': recips,
+      'intervalMinutes': 15,
     });
+    if (ok == true) {
+      setState(() {
+        _running = true;
+        _status = 'Running (foreground service)';
+      });
+    } else {
+      setState(() => _status = 'Failed to start service');
+    }
   }
 
   Future<void> _stopSharing() async {
-    await Workmanager().cancelByUniqueName("location_task");
-    await Workmanager().cancelAll();
+    try {
+      await _smsChannel.invokeMethod('stopService');
+    } catch (e) {}
     setState(() {
       _running = false;
       _status = 'Stopped';
