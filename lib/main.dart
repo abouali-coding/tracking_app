@@ -19,6 +19,7 @@ const List<String> recipients = [
   // '+967774456802', // replace with real guardian numbers
   '+967775071221',
   '+967783772110',
+  '+9677772365280',
 ];
 
 void main() {
@@ -116,8 +117,8 @@ Future<bool> _sendLocation(Map<String, dynamic> data) async {
   try {
     final lat = data['latitude'];
     final lon = data['longitude'];
-    final time = data['timestamp'];
-    final message = 'Location at $time:\nhttps://maps.google.com/?q=$lat,$lon';
+    // final time = data['timestamp'];
+    final message = 'Location:\nhttps://maps.google.com/?q=$lat,$lon';
 
     // Send SMS via platform channel
     final bool ok = await _smsChannel.invokeMethod('sendSms', {
@@ -261,7 +262,17 @@ class _HomePageState extends State<HomePage> {
                   value: _intervalMinutes,
                   items: const [
                     DropdownMenuItem(value: 1, child: Text('1 min')),
+                    DropdownMenuItem(value: 5, child: Text('5 mins')),
                     DropdownMenuItem(value: 10, child: Text('10 mins')),
+                    DropdownMenuItem(value: 15, child: Text('15 mins')),
+                    DropdownMenuItem(value: 20, child: Text('20 mins')),
+                    DropdownMenuItem(value: 30, child: Text('30 mins')),
+                    DropdownMenuItem(value: 40, child: Text('40 mins')),
+                    DropdownMenuItem(value: 50, child: Text('50 mins')),
+                    DropdownMenuItem(value: 60, child: Text('60 mins')),
+                    DropdownMenuItem(value: 70, child: Text('70 mins')),
+                    DropdownMenuItem(value: 80, child: Text('80 mins')),
+                    DropdownMenuItem(value: 90, child: Text('90 mins')),
                   ],
                   onChanged: _running
                       ? null

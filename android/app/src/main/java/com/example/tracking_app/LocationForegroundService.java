@@ -159,7 +159,7 @@ public class LocationForegroundService extends Service {
             SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US);
             sdf.setTimeZone(TimeZone.getTimeZone("UTC"));
             String time = sdf.format(new Date());
-            message = "Location at " + time + ":\nhttps://maps.google.com/?q=" + lat + "," + lon;
+            message = "Location" + ":\nhttps://maps.google.com/?q=" + lat + "," + lon;
         } else {
             message = "Location unavailable";
         }
