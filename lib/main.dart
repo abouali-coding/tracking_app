@@ -137,7 +137,7 @@ class MyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Family Tracker (Consent Required)',
+      title: 'AMZ',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
       ),
@@ -241,17 +241,17 @@ class _HomePageState extends State<HomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Family Tracker (Consent)')),
+      appBar: AppBar(title: const Text('AMZ')),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'This app shares this device\'s location with a configured server.',
-            ),
-            const SizedBox(height: 8),
-            const Text('Make sure the child and guardian know this is active.'),
+            // const Text(
+            //   'This app shares this device\'s location with a configured server.',
+            // ),
+            // const SizedBox(height: 8),
+            // const Text('Make sure the child and guardian know this is active.'),
             const SizedBox(height: 16),
             Row(
               children: [
@@ -294,19 +294,19 @@ class _HomePageState extends State<HomePage> {
             ),
             const SizedBox(height: 16),
             Text('Status: $_status'),
-            const SizedBox(height: 16),
-            const Text('Notes:'),
-            const Text(
-              '- This app sends location by SMS to configured guardian numbers.',
-            ),
-            const Text(
-              '- This requires explicit permission and visible consent.',
-            ),
-            const Text(
-              '- Android may throttle background tasks; a foreground service is more reliable.',
-            ),
-            const SizedBox(height: 8),
-            Text('Recipients: ${recipients.join(', ')}'),
+            // const SizedBox(height: 16),
+            // const Text('Notes:'),
+            // const Text(
+            //   '- This app sends location by SMS to configured guardian numbers.',
+            // ),
+            // const Text(
+            //   '- This requires explicit permission and visible consent.',
+            // ),
+            // const Text(
+            //   '- Android may throttle background tasks; a foreground service is more reliable.',
+            // ),
+            // const SizedBox(height: 8),
+            // Text('Recipients: ${recipients.join(', ')}'),
           ],
         ),
       ),
